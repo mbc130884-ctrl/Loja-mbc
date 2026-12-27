@@ -149,6 +149,34 @@
       .explore-card span { color: var(--accent); font-weight: 800; font-size: 0.88rem; margin-top: auto; }
       .explore-card:hover { border-color: var(--accent); }
 
+      /* ---------- home services ---------- */
+      .svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .svc-card {
+        background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 20px; display: flex; flex-direction: column; gap: 9px;
+      }
+      .svc-card svg.ic { width: 26px; height: 26px; color: var(--accent); }
+      .svc-card h3 { margin: 0; font-size: 1.05rem; font-weight: 700; }
+      .svc-card p { margin: 0; color: var(--muted); font-size: 0.9rem; line-height: 1.5; flex: 1; }
+      .svc-card .btn-buy { min-height: 44px; font-size: 0.95rem; }
+      .svc-more { margin-top: 18px; }
+
+      /* ---------- home category blocks ---------- */
+      .cat-blocks-head { margin-top: 26px; }
+      .cat-blocks-head h3 { margin: 0 0 4px; font-size: 1.12rem; }
+      .cat-blocks-head p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+      .cat-blocks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 14px; }
+      .cat-block {
+        background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 18px; text-align: left; color: var(--text);
+        display: flex; flex-direction: column; gap: 7px; font-family: inherit;
+      }
+      .cat-block svg.ic { width: 26px; height: 26px; color: var(--accent); }
+      .cat-block b { font-family: "Sora", sans-serif; font-size: 1.02rem; }
+      .cat-block small { color: var(--muted); font-size: 0.87rem; line-height: 1.45; }
+      .cat-block .go { color: var(--accent); font-weight: 800; font-size: 0.88rem; margin-top: auto; }
+      .cat-block:hover { border-color: var(--accent); }
+
       /* ---------- contact (Sobre e Contato tab) ---------- */
       .contact-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 18px; }
       .contact-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
@@ -500,6 +528,8 @@
         .trust div:nth-child(-n+2) { border-top: none; }
         .steps { grid-template-columns: 1fr; gap: 8px; }
         .explore { grid-template-columns: 1fr 1fr; }
+        .svc-grid { grid-template-columns: 1fr 1fr; }
+        .cat-blocks { grid-template-columns: 1fr 1fr; }
         .contact-grid { grid-template-columns: 1fr 1fr; }
         .foot-grid { grid-template-columns: 1fr 1fr; }
         .wa-head .lbl { display: none; }
@@ -508,6 +538,7 @@
       @media (max-width: 620px) {
         .grid.pcs, .grid.duo { grid-template-columns: 1fr; }
         .explore, .contact-grid { grid-template-columns: 1fr; }
+        .svc-grid { grid-template-columns: 1fr; }
         .services { grid-template-columns: 1fr; }
         .foot-grid { grid-template-columns: 1fr; }
         .header-in { flex-wrap: wrap; gap: 10px; }
@@ -628,7 +659,7 @@
             <p>Os produtos de afiliado em destaque, cada um com o selinho da sua loja — hoje, a dupla PS5 + GTA VI no Mercado Livre.</p>
           </div>
           <div class="grid duo">
-            <article class="card product-card" data-store="mercadolivre" data-search="playstation 5 ps5 slim console sony dualsense 1tb">
+            <article class="card product-card" data-store="mercadolivre" data-category="consoles" data-search="playstation 5 ps5 slim console sony dualsense 1tb">
               <div class="gallery" data-gallery>
                 <div class="g-stage">
                   <span class="store-badge ml">Mercado Livre</span>
@@ -680,7 +711,7 @@
               </div>
             </article>
 
-            <article class="card product-card" data-store="mercadolivre" data-search="gta vi grand theft auto 6 ps5 jogo rockstar pre-venda trailer vice city lucia jason">
+            <article class="card product-card" data-store="mercadolivre" data-category="consoles" data-search="gta vi grand theft auto 6 ps5 jogo rockstar pre-venda trailer vice city lucia jason">
               <div class="gallery" data-gallery>
                 <div class="g-stage dark">
                   <span class="store-badge ml">Mercado Livre</span>
@@ -741,6 +772,37 @@
             </article>
           </div>
 
+          <div class="cat-blocks-head">
+            <h3>Mais variedade: navegue por categoria</h3>
+            <p>A loja tem muito mais que o destaque da semana — toque numa categoria para ver as ofertas dela.</p>
+          </div>
+          <div class="cat-blocks">
+            <button type="button" class="cat-block" data-goto-category="upgrades">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/></svg>
+              <b>Upgrades</b>
+              <small>SSD e memória para deixar seu PC rápido de novo.</small>
+              <span class="go">Ver ofertas →</span>
+            </button>
+            <button type="button" class="cat-block" data-goto-category="perifericos">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M3 14h3a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2v-4Z"/><path d="M21 14h-3a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h1a2 2 0 0 0 2-2v-4Z"/></svg>
+              <b>Periféricos</b>
+              <small>Headsets, teclados e mouses para o dia a dia e para jogar.</small>
+              <span class="go">Ver ofertas →</span>
+            </button>
+            <button type="button" class="cat-block" data-goto-category="gamer">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+              <b>Gamer e Setup</b>
+              <small>Monitores, cadeiras e placas de vídeo para montar seu setup.</small>
+              <span class="go">Ver ofertas →</span>
+            </button>
+            <button type="button" class="cat-block" data-goto-category="consoles">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h4M8 9v4"/><path d="M15 12h.01M18 10h.01"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59C2.62 9.42 2 14.46 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.62-6.584-.685-7.258A4 4 0 0 0 17.32 5z"/></svg>
+              <b>Consoles e Games</b>
+              <small>PS5, jogos e tudo para jogar — como a dupla em destaque acima.</small>
+              <span class="go">Ver ofertas →</span>
+            </button>
+          </div>
+
           <div class="coupons">
             <div class="lead">Cupons do Mercado Livre<small>Válidos até 06/01/2027, enquanto durarem os estoques, em produtos elegíveis. Toque para copiar o código.</small></div>
             <div class="coupon-list">
@@ -754,6 +816,75 @@
       </section>
 
       
+
+      <!-- SERVIÇOS NA HOME -->
+      <section class="block" id="servicos-home">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>Serviços MBC</h2>
+            <p>Assistência técnica de PCs e notebooks em Rio das Ostras — escolha o serviço e peça direto pelo WhatsApp.</p>
+          </div>
+          <div class="svc-grid">
+            <article class="svc-card">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+              <h3>Formatação e otimização</h3>
+              <p>Sistema limpo e rápido de novo, com drivers atualizados e os programas essenciais instalados.</p>
+              <a class="btn-buy" href="https://wa.me/5522999774942?text=Ol%C3%A1%2C%20MBC!%20Quero%20o%20servi%C3%A7o%20de%20forma%C3%A7%C3%A3o%20e%20otimiza%C3%A7%C3%A3o." target="_blank" rel="noopener">
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                Pedir pelo WhatsApp
+              </a>
+            </article>
+            <article class="svc-card">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+              <h3>Manutenção e conserto</h3>
+              <p>Diagnóstico, limpeza completa, troca de pasta térmica e reparo de PCs e notebooks.</p>
+              <a class="btn-buy" href="https://wa.me/5522999774942?text=Ol%C3%A1%2C%20MBC!%20Preciso%20de%20manuten%C3%A7%C3%A3o%20e%20conserto%20no%20meu%20computador." target="_blank" rel="noopener">
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                Pedir pelo WhatsApp
+              </a>
+            </article>
+            <article class="svc-card">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/></svg>
+              <h3>Montagem de PC sob medida</h3>
+              <p>PC montado peça a peça para o seu uso e o seu bolso — do básico ao gamer.</p>
+              <a class="btn-buy" href="https://wa.me/5522999774942?text=Ol%C3%A1%2C%20MBC!%20Quero%20montar%20um%20PC%20sob%20medida." target="_blank" rel="noopener">
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                Pedir pelo WhatsApp
+              </a>
+            </article>
+            <article class="svc-card">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><path d="M6 16h.01M10 16h.01"/></svg>
+              <h3>Upgrade (SSD e memória)</h3>
+              <p>SSD e memória nova dão vida nova ao PC ou notebook lento — sem trocar de máquina.</p>
+              <a class="btn-buy" href="https://wa.me/5522999774942?text=Ol%C3%A1%2C%20MBC!%20Quero%20fazer%20upgrade%20de%20SSD%20e%20mem%C3%B3ria%20no%20meu%20PC." target="_blank" rel="noopener">
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                Pedir pelo WhatsApp
+              </a>
+            </article>
+            <article class="svc-card">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+              <h3>Suporte remoto</h3>
+              <p>Ajuda à distância para resolver o problema sem você sair de casa.</p>
+              <a class="btn-buy" href="https://wa.me/5522999774942?text=Ol%C3%A1%2C%20MBC!%20Preciso%20de%20suporte%20remoto." target="_blank" rel="noopener">
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                Pedir pelo WhatsApp
+              </a>
+            </article>
+            <article class="svc-card">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+              <h3>Suporte para empresas</h3>
+              <p>Atendimento no local para o seu negócio não parar — manutenção e suporte contínuos.</p>
+              <a class="btn-buy" href="https://wa.me/5522999774942?text=Ol%C3%A1%2C%20MBC!%20Quero%20suporte%20t%C3%A9cnico%20para%20a%20minha%20empresa." target="_blank" rel="noopener">
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                Pedir pelo WhatsApp
+              </a>
+            </article>
+          </div>
+          <div class="svc-more">
+            <a class="btn btn-ghost" href="#servicos">Ver todos os serviços</a>
+          </div>
+        </div>
+      </section>
 
       <!-- EXPLORAR -->
       <section class="block" id="explorar">
@@ -931,7 +1062,7 @@
           <div class="sec-head">
             <span class="sec-tag">Lojas parceiras</span>
             <h2>Ofertas selecionadas</h2>
-            <p>Anúncios completos, com galeria de fotos, descrição e preço — com os links de afiliado da MBC. Filtre pela loja:</p>
+            <p>Anúncios completos, com galeria de fotos, descrição e preço — com os links de afiliado da MBC. Filtre pela loja ou pela categoria:</p>
           </div>
           <div class="store-filters" id="storeFilters" role="group" aria-label="Filtrar ofertas por loja">
             <button type="button" data-filter="todas" aria-pressed="true">Todas</button>
@@ -939,6 +1070,13 @@
             <button type="button" data-filter="amazon" aria-pressed="false">Amazon</button>
             <button type="button" data-filter="shopee" aria-pressed="false">Shopee</button>
             <button type="button" data-filter="aliexpress" aria-pressed="false">AliExpress</button>
+          </div>
+          <div class="store-filters" id="catFilters" role="group" aria-label="Filtrar ofertas por categoria">
+            <button type="button" data-catfilter="todas" aria-pressed="true">Todas as categorias</button>
+            <button type="button" data-catfilter="upgrades" aria-pressed="false">Upgrades</button>
+            <button type="button" data-catfilter="perifericos" aria-pressed="false">Periféricos</button>
+            <button type="button" data-catfilter="gamer" aria-pressed="false">Gamer e Setup</button>
+            <button type="button" data-catfilter="consoles" aria-pressed="false">Consoles e Games</button>
           </div>
           <div class="grid duo" id="ofertasGrid"></div>
           <div class="store-empty" id="storeEmpty"></div>
@@ -1241,20 +1379,31 @@
           aliexpress: "AliExpress"
         };
         var filterBtns = Array.prototype.slice.call(document.querySelectorAll("#storeFilters [data-filter]"));
+        var catBtns = Array.prototype.slice.call(document.querySelectorAll("#catFilters [data-catfilter]"));
         var storeEmpty = document.getElementById("storeEmpty");
-        function applyStoreFilter(name) {
-          filterBtns.forEach(function (b) {
-            b.setAttribute("aria-pressed", b.getAttribute("data-filter") === name ? "true" : "false");
-          });
+        var CAT_LABELS = {
+          upgrades: "Upgrades — SSD e memória",
+          perifericos: "Periféricos — headsets, teclados e mouses",
+          gamer: "Gamer e Setup — monitores, cadeiras e placas de vídeo",
+          consoles: "Consoles e Games"
+        };
+        var currentStore = "todas";
+        var currentCat = "todas";
+        function updateOfertasVisibility() {
           var visible = 0;
           Array.prototype.slice.call(ofertasGrid.children).forEach(function (card) {
-            var show = name === "todas" || card.getAttribute("data-store") === name;
-            card.classList.toggle("store-off", !show);
-            if (show) visible++;
+            var okStore = currentStore === "todas" || card.getAttribute("data-store") === currentStore;
+            var okCat = currentCat === "todas" || card.getAttribute("data-category") === currentCat;
+            card.classList.toggle("store-off", !(okStore && okCat));
+            if (okStore && okCat) visible++;
           });
           if (storeEmpty) {
-            if (visible === 0 && STORE_LABELS[name]) {
-              storeEmpty.innerHTML = "<b>Ofertas da " + STORE_LABELS[name] + " chegando!</b><br />" +
+            if (visible === 0 && currentCat !== "todas" && CAT_LABELS[currentCat]) {
+              storeEmpty.innerHTML = "<b>" + CAT_LABELS[currentCat] + " — chegando!</b><br />" +
+                "Estamos preparando os primeiros produtos dessa categoria. Enquanto isso, confira as ofertas das outras categorias no filtro acima.";
+              storeEmpty.classList.add("on");
+            } else if (visible === 0 && STORE_LABELS[currentStore]) {
+              storeEmpty.innerHTML = "<b>Ofertas da " + STORE_LABELS[currentStore] + " chegando!</b><br />" +
                 "Estamos preparando os primeiros produtos dessa loja. Enquanto isso, confira as ofertas das outras lojas no filtro acima.";
               storeEmpty.classList.add("on");
             } else {
@@ -1262,8 +1411,33 @@
             }
           }
         }
+        function applyStoreFilter(name) {
+          currentStore = name;
+          filterBtns.forEach(function (b) {
+            b.setAttribute("aria-pressed", b.getAttribute("data-filter") === name ? "true" : "false");
+          });
+          updateOfertasVisibility();
+        }
+        function applyCategoryFilter(name) {
+          currentCat = name;
+          catBtns.forEach(function (b) {
+            b.setAttribute("aria-pressed", b.getAttribute("data-catfilter") === name ? "true" : "false");
+          });
+          updateOfertasVisibility();
+        }
         filterBtns.forEach(function (b) {
           b.addEventListener("click", function () { applyStoreFilter(b.getAttribute("data-filter")); });
+        });
+        catBtns.forEach(function (b) {
+          b.addEventListener("click", function () { applyCategoryFilter(b.getAttribute("data-catfilter")); });
+        });
+
+        /* ---------- home category blocks -> Ofertas tab, already filtered ---------- */
+        document.querySelectorAll("[data-goto-category]").forEach(function (el) {
+          el.addEventListener("click", function () {
+            applyCategoryFilter(el.getAttribute("data-goto-category"));
+            activateTab("ofertas");
+          });
         });
 
         /* ---------- search filter ---------- */
