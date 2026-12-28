@@ -180,6 +180,12 @@
 
       /* ---------- contact (Sobre e Contato tab) ---------- */
       .contact-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 18px; }
+      .links-hub { max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+      .links-hub h3 { margin: 18px 0 2px; font-size: 1.05rem; }
+      .hub-btn { display: flex; align-items: center; gap: 12px; padding: 15px 18px; border-radius: 14px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.16); color: #fff; text-decoration: none; font-weight: 600; transition: transform .08s ease, background .15s ease; }
+      .hub-btn:hover { background: rgba(255,255,255,.12); transform: translateY(-1px); }
+      .hub-btn .hub-ico { font-size: 1.35rem; line-height: 1; }
+      .hub-btn .hub-sub { display: block; font-weight: 400; font-size: .82rem; opacity: .75; }
       .contact-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
       .contact-card h4 { margin: 0 0 10px; font-size: 0.85rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); font-family: "Sora", sans-serif; }
       .contact-card p { color: var(--muted); font-size: 0.92rem; margin: 0 0 8px; }
@@ -663,6 +669,7 @@
         <button type="button" role="tab" id="tabbtn-ofertas" data-tab="ofertas" aria-selected="false" aria-controls="tab-ofertas">Ofertas</button>
         <button type="button" role="tab" id="tabbtn-servicos" data-tab="servicos" aria-selected="false" aria-controls="tab-servicos">Serviços</button>
         <button type="button" role="tab" id="tabbtn-sobre" data-tab="sobre" aria-selected="false" aria-controls="tab-sobre">Sobre e Contato</button>
+        <button type="button" role="tab" id="tabbtn-links" data-tab="links" aria-selected="false" aria-controls="tab-links">🔗 Links</button>
       </div>
     </nav>
 
@@ -2095,7 +2102,35 @@
           </div>
         </div>
       </section>
-    
+
+      </div>
+
+      <div class="tab-panel" id="tab-links" role="tabpanel" aria-labelledby="tabbtn-links" hidden>
+      <section class="block" id="links">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>🔗 Todos os links da MBC e do Marcos</h2>
+            <p>Loja, redes sociais e canais — tudo num lugar só. Segue a gente e chama no WhatsApp!</p>
+          </div>
+          <div class="links-hub">
+            <h3>🏪 MBC Informática</h3>
+            <a class="hub-btn" href="https://wa.me/5522999774942?text=Ol%C3%A1%2C%20MBC!%20Vim%20pela%20p%C3%A1gina%20de%20links%20e%20quero%20atendimento." target="_blank" rel="noopener"><span class="hub-ico">💬</span><span>WhatsApp da MBC<span class="hub-sub">(22) 99977-4942 — atendimento e orçamentos</span></span></a>
+            <a class="hub-btn" href="#ofertas"><span class="hub-ico">🛒</span><span>Ofertas da loja<span class="hub-sub">Produtos e achados com preço confirmado</span></span></a>
+            <a class="hub-btn" href="https://mercadolivre.com/sec/1yepEmC" target="_blank" rel="noopener"><span class="hub-ico">🛍️</span><span>Loja da MBC no Mercado Livre<span class="hub-sub">Recomendações e ofertas de afiliado</span></span></a>
+            <a class="hub-btn" href="https://www.instagram.com/mbcinformatica2012" target="_blank" rel="noopener"><span class="hub-ico">📸</span><span>Instagram da loja<span class="hub-sub">@mbcinformatica2012</span></span></a>
+            <a class="hub-btn" href="https://www.facebook.com/mbcinfromatica2012" target="_blank" rel="noopener"><span class="hub-ico">👍</span><span>Facebook da MBC<span class="hub-sub">Página oficial da loja</span></span></a>
+            <a class="hub-btn" href="https://www.youtube.com/@mbcinformatica2012" target="_blank" rel="noopener"><span class="hub-ico">▶️</span><span>Canal MBC no YouTube<span class="hub-sub">Tutoriais, reviews e dicas de informática</span></span></a>
+            <a class="hub-btn" href="https://www.threads.com/@mbcinformatica2012" target="_blank" rel="noopener"><span class="hub-ico">🧵</span><span>Threads da loja<span class="hub-sub">@mbcinformatica2012</span></span></a>
+            <a class="hub-btn" href="https://g.page/r/CU-_h0m4oREsEBM/review" target="_blank" rel="noopener"><span class="hub-ico">⭐</span><span>Avalie a MBC no Google<span class="hub-sub">Sua avaliação ajuda demais a loja</span></span></a>
+            <a class="hub-btn" href="https://github.com/mbc130884-ctrl" target="_blank" rel="noopener"><span class="hub-ico">💻</span><span>GitHub da MBC<span class="hub-sub">Programas e scripts dos vídeos</span></span></a>
+            <h3>👤 Marcos Cordeiro</h3>
+            <a class="hub-btn" href="https://www.instagram.com/marcoscordeiro.ro" target="_blank" rel="noopener"><span class="hub-ico">📸</span><span>Instagram pessoal<span class="hub-sub">@marcoscordeiro.ro</span></span></a>
+            <a class="hub-btn" href="https://www.threads.com/@marcoscordeiro.ro" target="_blank" rel="noopener"><span class="hub-ico">🧵</span><span>Threads pessoal<span class="hub-sub">@marcoscordeiro.ro</span></span></a>
+            <a class="hub-btn" href="https://www.tiktok.com/@marcos.cordeiro7240" target="_blank" rel="noopener"><span class="hub-ico">🎵</span><span>TikTok<span class="hub-sub">@marcos.cordeiro7240</span></span></a>
+            <a class="hub-btn" href="https://www.kwai.com/@marcoscordeiro407" target="_blank" rel="noopener"><span class="hub-ico">🟠</span><span>Kwai<span class="hub-sub">@marcoscordeiro407</span></span></a>
+          </div>
+        </div>
+      </section>
       </div>
     </main>
 
@@ -2430,6 +2465,7 @@
           "pcs": "pcs", "como-comprar": "pcs",
           "ofertas": "ofertas",
           "servicos": "servicos",
+          "links": "links", "redes": "links",
           "github": "sobre", "contato": "sobre", "sobre": "sobre"
         };
         var tabBtns = Array.prototype.slice.call(document.querySelectorAll("[data-tab]"));
