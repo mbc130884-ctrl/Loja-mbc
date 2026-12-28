@@ -419,22 +419,28 @@
       .coupons {
         margin-top: 18px; background: linear-gradient(120deg, #0a2450, #0b1a36);
         border: 1px solid var(--line-strong); border-radius: var(--radius);
-        padding: 18px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+        padding: 18px;
       }
-      .coupons .lead { font-weight: 800; font-family: "Sora", sans-serif; font-size: 1rem; }
+      .coupons .lead { font-weight: 800; font-family: "Sora", sans-serif; font-size: 1.05rem; }
       .coupons .lead small { display: block; font-family: "Manrope", sans-serif; font-weight: 600; color: var(--muted); font-size: 0.82rem; margin-top: 2px; }
-      .coupon-list { display: flex; gap: 10px; flex-wrap: wrap; }
-      .coupon {
-        display: inline-flex; align-items: stretch; border: 1.5px dashed rgba(251, 191, 36, 0.55);
-        border-radius: 10px; overflow: hidden; background: rgba(251, 191, 36, 0.06);
+      .coupon-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
+      .coupon-card {
+        border: 1.5px dashed rgba(251, 191, 36, 0.55); border-radius: 12px;
+        background: rgba(251, 191, 36, 0.06); padding: 14px;
+        display: flex; flex-direction: column; gap: 4px;
       }
-      .coupon .code { padding: 8px 12px; font-weight: 800; letter-spacing: 0.03em; font-size: 0.9rem; color: var(--warn); display: flex; align-items: center; }
-      .coupon .off { padding: 8px 10px; font-size: 0.8rem; color: var(--muted); display: flex; align-items: center; border-left: 1px dashed rgba(251, 191, 36, 0.35); }
-      .coupon button {
-        background: rgba(251, 191, 36, 0.14); color: var(--warn); border: none; font-weight: 800;
-        padding: 0 13px; display: inline-flex; align-items: center; gap: 6px; min-height: 40px;
+      .coupon-card .code { font-family: "Sora", sans-serif; font-weight: 800; letter-spacing: 0.02em; font-size: 1.02rem; color: var(--warn); overflow-wrap: anywhere; }
+      .coupon-card .pct { font-family: "Sora", sans-serif; font-weight: 800; font-size: 1.35rem; color: var(--text); line-height: 1.1; }
+      .coupon-card .valid { font-size: 0.88rem; font-weight: 700; color: var(--muted); }
+      .coupon-card .cond { font-size: 0.8rem; color: var(--muted-2); }
+      .coupon-card .use {
+        margin-top: 10px; background: #ffe600; color: #1c2a4a; border-radius: 9px;
+        min-height: 42px; font-weight: 800; text-decoration: none; font-size: 0.92rem;
+        display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 0 14px;
       }
-      .coupon button:hover { background: rgba(251, 191, 36, 0.25); }
+      .coupon-card .use:hover { filter: brightness(1.05); }
+      @media (max-width: 900px) { .coupon-grid { grid-template-columns: 1fr 1fr; } }
+      @media (max-width: 620px) { .coupon-grid { grid-template-columns: 1fr; } }
 
       /* ---------- how it works ---------- */
       .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
@@ -865,13 +871,51 @@
           </div>
 
           <div class="coupons">
-            <div class="lead">Cupons do Mercado Livre<small>Válidos até 06/01/2027, enquanto durarem os estoques, em produtos elegíveis. Toque para copiar o código.</small></div>
-            <div class="coupon-list">
-              <span class="coupon"><span class="code">OFERTASELECIONADA30</span><span class="off">30% OFF</span><button type="button" data-copy="OFERTASELECIONADA30">Copiar</button></span>
-              <span class="coupon"><span class="code">OFERTASELECIONADA25</span><span class="off">25% OFF</span><button type="button" data-copy="OFERTASELECIONADA25">Copiar</button></span>
-              <span class="coupon"><span class="code">OFERTAMELI25</span><span class="off">25% OFF</span><button type="button" data-copy="OFERTAMELI25">Copiar</button></span>
+            <div class="lead">🎟️ Cupons do Mercado Livre — atualizados<small>Use o código na finalização da compra, em produtos elegíveis, enquanto durarem os estoques.</small></div>
+            <div class="coupon-grid">
+              <div class="coupon-card">
+                <span class="code">MELIGARANTE35</span>
+                <span class="pct">35% OFF</span>
+                <span class="valid">Válido até 02/01</span>
+                <span class="cond">Compra mínima R$ 1 · Desconto máximo R$ 500</span>
+                <a class="use" href="https://mercadolivre.com/sec/1yepEmC" target="_blank" rel="noopener">Usar cupom</a>
+              </div>
+              <div class="coupon-card">
+                <span class="code">MAISOFERTAS35</span>
+                <span class="pct">35% OFF</span>
+                <span class="valid">Válido até 02/01</span>
+                <span class="cond">Compra mínima R$ 1 · Desconto máximo R$ 500</span>
+                <a class="use" href="https://mercadolivre.com/sec/1yepEmC" target="_blank" rel="noopener">Usar cupom</a>
+              </div>
+              <div class="coupon-card">
+                <span class="code">ECONOMIACOMMELI30</span>
+                <span class="pct">30% OFF</span>
+                <span class="valid">Válido até 31/01</span>
+                <span class="cond">Compra mínima R$ 1 · Desconto máximo R$ 500</span>
+                <a class="use" href="https://mercadolivre.com/sec/1yepEmC" target="_blank" rel="noopener">Usar cupom</a>
+              </div>
+              <div class="coupon-card">
+                <span class="code">DESCONTOEXTRA30</span>
+                <span class="pct">30% OFF</span>
+                <span class="valid">Válido até 05/01</span>
+                <span class="cond">Compra mínima R$ 1 · Desconto máximo R$ 500</span>
+                <a class="use" href="https://mercadolivre.com/sec/1yepEmC" target="_blank" rel="noopener">Usar cupom</a>
+              </div>
+              <div class="coupon-card">
+                <span class="code">CUPOMRELAMPAGO25</span>
+                <span class="pct">25% OFF</span>
+                <span class="valid">Válido até 31/01</span>
+                <span class="cond">Compra mínima R$ 1 · Desconto máximo R$ 500</span>
+                <a class="use" href="https://mercadolivre.com/sec/1yepEmC" target="_blank" rel="noopener">Usar cupom</a>
+              </div>
+              <div class="coupon-card">
+                <span class="code">CUPOMNAHORA25</span>
+                <span class="pct">25% OFF</span>
+                <span class="valid">Válido até 05/01</span>
+                <span class="cond">Compra mínima R$ 1 · Desconto máximo R$ 500</span>
+                <a class="use" href="https://mercadolivre.com/sec/1yepEmC" target="_blank" rel="noopener">Usar cupom</a>
+              </div>
             </div>
-            <a href="https://mercadolivre.com/sec/1yepEmC" target="_blank" rel="noopener" style="font-weight:800;">Ver todas as recomendações da MBC →</a>
           </div>
         </div>
       </section>
@@ -1924,25 +1968,6 @@
         }
         document.getElementById("searchForm").addEventListener("submit", function (e) { e.preventDefault(); applySearch(); });
         input.addEventListener("input", function () { if (!input.value) applySearch(); });
-
-        /* ---------- copy coupons ---------- */
-        document.querySelectorAll("[data-copy]").forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            var code = btn.getAttribute("data-copy");
-            function done() { showToast("Cupom " + code + " copiado. É só colar no Mercado Livre.", false); }
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(code).then(done, function () { fallback(); });
-            } else { fallback(); }
-            function fallback() {
-              var ta = document.createElement("textarea");
-              ta.value = code; ta.style.position = "fixed"; ta.style.opacity = "0";
-              document.body.appendChild(ta); ta.select();
-              try { document.execCommand("copy"); done(); }
-              catch (err) { showToast("Cupom: " + code, false); }
-              document.body.removeChild(ta);
-            }
-          });
-        });
 
         /* ---------- listing galleries ---------- */
         document.querySelectorAll("[data-gallery]").forEach(function (gal) {
